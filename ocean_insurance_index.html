@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ocean Insurance | Home and Auto Coverage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B2545;
+    --navy-2: #13315C;
+    --teal: #0B7F78;
+    --teal-bright: #2EC4B6;
+    --teal-tint: #E7F6F4;
+    --ink: #0B2545;
+    --body: #3B4A5C;
+    --muted: #5A6B7D;
+    --line: #DCE4EC;
+    --wash: #F4F7FA;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { color: var(--navy); text-decoration: underline; }
+  h1, h2, h3 { color: var(--ink); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+  p { text-wrap: pretty; }
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0 24px; border-radius: 10px;
+    font: inherit; font-weight: 700; font-size: 16px; line-height: 1;
+    border: 2px solid transparent; cursor: pointer; white-space: nowrap;
+  }
+  .btn:hover { text-decoration: none; }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { color: #fff; background: #096B65; }
+  .btn-outline { background: transparent; color: var(--ink); border-color: var(--navy); }
+  .btn-outline:hover { color: var(--ink); background: var(--wash); }
+  .btn-light { background: #fff; color: var(--navy); }
+  .btn-light:hover { color: var(--navy); background: var(--teal-tint); }
+  .eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 14px;
+  }
+  .section { padding: 96px 0; }
+  .section-head { max-width: 680px; margin-bottom: 56px; }
+  .section-head h2 { font-size: clamp(30px, 3.4vw, 40px); margin-bottom: 16px; }
+  .section-head p { font-size: 18px; color: var(--muted); }
+
+  /* Nav */
+  .nav { border-bottom: 1px solid var(--line); background: #fff; }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap; min-height: 80px; padding-top: 12px; padding-bottom: 12px;
+  }
+  .wordmark {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 21px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em;
+  }
+  .wordmark:hover { color: var(--navy); text-decoration: none; }
+  .wordmark-mark { width: 12px; height: 12px; border-radius: 50%; background: var(--teal-bright); box-shadow: 10px 0 0 -2px var(--navy); margin-right: 8px; }
+  .wordmark span { font-weight: 500; color: var(--navy-2); }
+  .nav-links { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .nav-links a { color: var(--navy); font-weight: 600; font-size: 16px; }
+  .nav-links a:hover { color: var(--teal); text-decoration: none; }
+  .nav-cta { display: flex; align-items: center; }
+  .nav-cta .btn { min-height: 44px; padding: 0 20px; font-size: 15px; }
+
+  /* Announcement */
+  .announce { padding: 20px 0 0; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+    background: var(--teal-tint); color: var(--navy); font-size: 15px; font-weight: 500;
+    padding: 8px 18px 8px 8px; border-radius: 999px; margin: 0 auto;
+  }
+  .pill-tag {
+    background: var(--navy); color: #fff; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.04em; padding: 4px 10px; border-radius: 999px;
+  }
+  .announce-wrap { display: flex; justify-content: center; }
+
+  /* Hero */
+  .hero { padding: 64px 0 96px; }
+  .hero-grid {
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 64px; align-items: center;
+  }
+  .hero h1 { font-size: clamp(40px, 5vw, 58px); margin-bottom: 24px; }
+  .hero-sub { font-size: 20px; color: var(--muted); max-width: 560px; margin-bottom: 36px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+  .badges { display: flex; gap: 12px 28px; flex-wrap: wrap; }
+  .badge { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: var(--navy); }
+  .badge svg { flex: none; }
+
+  .quote {
+    background: #fff; border: 1px solid var(--line); border-radius: 20px;
+    padding: 32px; box-shadow: 0 24px 48px -24px rgba(11, 37, 69, 0.22);
+  }
+  .quote-title { font-size: 22px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .quote-note { font-size: 15px; color: var(--muted); margin-bottom: 24px; }
+  .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+  .field label, .field .legend { font-size: 14px; font-weight: 700; color: var(--navy); }
+  .field select, .field input {
+    font: inherit; font-size: 16px; color: var(--ink); background: #fff;
+    height: 48px; padding: 0 14px; border: 1.5px solid #C5D0DB; border-radius: 10px; width: 100%;
+  }
+  .field select:focus, .field input:focus { outline: 3px solid var(--teal-bright); outline-offset: 1px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .seg label {
+    display: flex; align-items: center; justify-content: center; height: 48px;
+    border: 1.5px solid #C5D0DB; border-radius: 10px; font-size: 16px; font-weight: 600; color: var(--navy); cursor: pointer; background: #fff;
+  }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label.on { border-color: var(--teal); background: var(--teal-tint); box-shadow: inset 0 0 0 1px var(--teal); }
+  .quote .btn { width: 100%; min-height: 52px; font-size: 17px; margin-top: 8px; }
+  .quote-foot { font-size: 13px; color: var(--muted); text-align: center; margin-top: 14px; }
+
+  /* Auto tiers */
+  .tiers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .tier {
+    position: relative; border: 1px solid var(--line); border-radius: 20px; padding: 40px 36px;
+    background: #fff; display: flex; flex-direction: column;
+  }
+  .tier.featured { border: 2px solid var(--teal); background: var(--teal-tint); }
+  .tier-badge {
+    position: absolute; top: -14px; left: 36px; background: var(--teal); color: #fff;
+    font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px;
+  }
+  .tier h3 { font-size: 26px; margin-bottom: 10px; }
+  .tier > p { color: var(--muted); margin-bottom: 26px; }
+  .tier ul { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 36px; }
+  .tier li { display: flex; gap: 12px; align-items: flex-start; color: var(--body); }
+  .tier li svg { flex: none; margin-top: 4px; }
+  .tier .btn { margin-top: auto; width: 100%; }
+  .tier-extra { font-weight: 700; color: var(--navy) !important; }
+
+  /* Bundle */
+  .bundle { background: var(--wash); }
+  .bundle-inner {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center;
+    background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 48px;
+  }
+  .bundle h2 { font-size: clamp(28px, 3vw, 36px); margin-bottom: 14px; }
+  .bundle p { color: var(--muted); font-size: 18px; max-width: 580px; }
+  .bundle-stack { display: flex; align-items: center; gap: 14px; }
+  .bundle-chip {
+    width: 92px; height: 92px; border-radius: 20px; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: #fff; text-align: center; line-height: 1.2;
+  }
+  .bundle-chip.home { background: var(--navy); }
+  .bundle-chip.auto { background: var(--teal); }
+  .bundle-plus { font-size: 24px; font-weight: 700; color: var(--navy); }
+
+  /* Feature blocks */
+  .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
+  .feature + .feature { margin-top: 96px; }
+  .feature.flip .feature-art { order: -1; }
+  .feature h2 { font-size: clamp(28px, 3vw, 36px); margin-bottom: 18px; }
+  .feature p { font-size: 18px; color: var(--muted); margin-bottom: 14px; max-width: 520px; }
+  .feature-list { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .feature-list li { display: flex; gap: 12px; align-items: center; color: var(--navy); font-weight: 600; }
+  .art {
+    position: relative; height: 340px; border-radius: 24px; background: var(--teal-tint); overflow: hidden;
+  }
+  .art-navy { background: var(--navy); }
+  .art-card {
+    position: absolute; background: #fff; border-radius: 16px; box-shadow: 0 16px 32px -16px rgba(11, 37, 69, 0.3);
+  }
+  .art-line { height: 10px; border-radius: 5px; background: #D5DEE7; }
+  .art-dot { width: 44px; height: 44px; border-radius: 50%; background: var(--teal); display: flex; align-items: center; justify-content: center; }
+
+  /* CTA banner */
+  .cta { padding: 0 0 96px; }
+  .cta-box {
+    background: var(--navy); color: #fff; border-radius: 28px; padding: 64px 56px;
+    display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+  }
+  .cta-box h2 { color: #fff; font-size: clamp(28px, 3vw, 38px); }
+  .cta-box .eyebrow { color: var(--teal-bright); }
+
+  /* Footer */
+  footer { background: #fff; border-top: 1px solid var(--line); padding: 72px 0 40px; }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 40px; margin-bottom: 56px; }
+  .footer-brand p { color: var(--muted); font-size: 15px; margin-top: 14px; max-width: 280px; }
+  footer h4 { font-size: 14px; font-weight: 800; color: var(--navy); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 18px; }
+  footer ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  footer ul a { color: var(--body); font-size: 15px; }
+  footer ul a:hover { color: var(--teal); }
+  .copy { border-top: 1px solid var(--line); padding-top: 28px; font-size: 14px; color: var(--muted); }
+
+  /* Responsive: holds up at half-screen width */
+  @media (max-width: 1000px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 48px; }
+    .quote { max-width: 560px; }
+    .feature { gap: 48px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 800px) {
+    body { font-size: 16px; }
+    .container { padding: 0 24px; }
+    .section { padding: 72px 0; }
+    .hero { padding: 40px 0 72px; }
+    .tiers { grid-template-columns: 1fr; }
+    .bundle-inner { grid-template-columns: 1fr; padding: 36px; }
+    .feature { grid-template-columns: 1fr; }
+    .feature.flip .feature-art { order: 0; }
+    .feature + .feature { margin-top: 72px; }
+    .cta-box { padding: 44px 36px; }
+    .nav-links { gap: 18px; }
+  }
+  @media (max-width: 560px) {
+    .container { padding: 0 20px; }
+    .nav-links { width: 100%; justify-content: flex-start; order: 3; }
+    .seg { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .art { height: 280px; }
+    .quote { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="wordmark"><span class="wordmark-mark"></span>Ocean <span>Insurance</span></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#">Auto</a>
+      <a href="#">Home</a>
+      <a href="#">Bundles</a>
+      <a href="#">Claims</a>
+      <a href="#">Support</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-primary">Get a Quote</a>
+    </div>
+  </div>
+</header>
+
+<div class="announce">
+  <div class="container announce-wrap">
+    <a href="#" class="pill"><span class="pill-tag">New</span>bundle your home and auto policies</a>
+  </div>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Cover your home and your car in one place.</h1>
+        <p class="hero-sub">Ocean Insurance offers auto and home policies with clear coverage tiers, so you can manage everything from a single account.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn btn-primary">Get a Quote</a>
+          <a href="#" class="btn btn-outline">Compare Coverage</a>
+        </div>
+        <div class="badges">
+          <span class="badge">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#2EC4B6"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#0B2545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Same-day coverage
+          </span>
+          <span class="badge">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#2EC4B6"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#0B2545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            ID cards by email
+          </span>
+          <span class="badge">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#2EC4B6"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#0B2545" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Licensed agents
+          </span>
+        </div>
+      </div>
+
+      <form class="quote" onsubmit="return false">
+        <div class="quote-title">Get your quote</div>
+        <div class="quote-note">Takes about two minutes.</div>
+        <div class="field">
+          <label for="policy">Policy type</label>
+          <select id="policy">
+            <option>Auto</option>
+            <option>Home</option>
+            <option>Auto and home bundle</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="legend">Coverage tier</span>
+          <div class="seg" role="radiogroup" aria-label="Coverage tier">
+            <label class="on"><input type="radio" name="tier" value="Standard" checked>Standard</label>
+            <label><input type="radio" name="tier" value="Premium">Premium</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="zip">ZIP code</label>
+          <input id="zip" type="text" inputmode="numeric" placeholder="Enter your ZIP code">
+        </div>
+        <a href="#" class="btn btn-primary">Get my quote</a>
+        <div class="quote-foot">No obligation. Your information stays private.</div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="auto" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Auto coverage</span>
+        <h2>Choose the tier that fits your drive.</h2>
+        <p>Both tiers cover the essentials. Premium adds protections for the moments that matter most after an accident.</p>
+      </div>
+      <div class="tiers">
+        <article class="tier">
+          <h3>Standard</h3>
+          <p>Core protection for your vehicle and the people in it.</p>
+          <ul>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E7F6F4"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#0B7F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Liability coverage
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E7F6F4"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#0B7F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Collision coverage
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E7F6F4"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#0B7F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Comprehensive coverage
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E7F6F4"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#0B7F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Roadside assistance
+            </li>
+          </ul>
+          <a href="#" class="btn btn-outline">Choose Standard</a>
+        </article>
+
+        <article class="tier featured">
+          <span class="tier-badge">Most popular</span>
+          <h3>Premium</h3>
+          <p>Everything in Standard, plus added protection after a claim.</p>
+          <ul>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0B7F78"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Liability coverage
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0B7F78"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Collision coverage
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0B7F78"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Comprehensive coverage
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0B7F78"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Roadside assistance
+            </li>
+            <li class="tier-extra">
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0B7F78"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Accident forgiveness
+            </li>
+            <li class="tier-extra">
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#0B7F78"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Rental car coverage while your car is being repaired
+            </li>
+          </ul>
+          <a href="#" class="btn btn-primary">Choose Premium</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bundle" id="bundles">
+    <div class="container">
+      <div class="bundle-inner">
+        <div>
+          <h2>Already have homeowners coverage with us? Add auto and save.</h2>
+          <p>Keep your home and car on one policy and manage both from a single account.</p>
+        </div>
+        <div class="bundle-stack" aria-hidden="true">
+          <div class="bundle-chip home">Home</div>
+          <div class="bundle-plus">+</div>
+          <div class="bundle-chip auto">Auto</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="feature">
+        <div>
+          <span class="eyebrow">Get started</span>
+          <h2>Coverage can start the same day</h2>
+          <p>Once you choose a tier and complete your application, your policy can take effect the same day you apply.</p>
+          <ul class="feature-list">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E7F6F4"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#0B7F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Apply online or by phone
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E7F6F4"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#0B7F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Review your coverage before you sign
+            </li>
+          </ul>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="art-card" style="left:10%; top:22%; width:80%; height:150px; padding:28px;">
+            <div class="art-line" style="width:55%; margin-bottom:14px;"></div>
+            <div class="art-line" style="width:80%; margin-bottom:14px;"></div>
+            <div class="art-line" style="width:65%;"></div>
+          </div>
+          <div class="art-card" style="left:22%; top:72%; width:56%; height:0; padding:0;"></div>
+          <div class="art-dot" style="position:absolute; right:14%; top:12%; width:64px; height:64px;">
+            <svg width="30" height="30" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="feature flip">
+        <div class="art art-navy" aria-hidden="true">
+          <div class="art-card" style="left:14%; top:18%; width:72%; height:112px; padding:22px 24px;">
+            <div class="art-line" style="width:40%; margin-bottom:12px;"></div>
+            <div class="art-line" style="width:70%;"></div>
+          </div>
+          <div class="art-card" style="left:14%; top:56%; width:34%; height:110px; background:var(--teal-tint);"></div>
+          <div class="art-card" style="left:52%; top:56%; width:34%; height:110px; background:var(--teal);"></div>
+        </div>
+        <div>
+          <span class="eyebrow">Your documents</span>
+          <h2>Documents and ID cards emailed within the hour</h2>
+          <p>After your policy is issued, your policy documents and digital ID cards are sent to your email address, so you can show proof of coverage right away.</p>
+          <ul class="feature-list">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E7F6F4"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#0B7F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Digital ID cards for every vehicle
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E7F6F4"/><path d="M5.5 10.5l3 3 6-6.5" fill="none" stroke="#0B7F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Policy documents saved to your account
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <span class="eyebrow">Support</span>
+          <h2>Questions about which tier fits?</h2>
+        </div>
+        <a href="#" class="btn btn-light">Talk to an agent</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="wordmark"><span class="wordmark-mark"></span>Ocean <span>Insurance</span></a>
+        <p>Home and auto coverage with licensed agents to help you choose the right tier.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Newsroom</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Contact support</a></li>
+          <li><a href="#">File a claim</a></li>
+          <li><a href="#">Coverage FAQs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy policy</a></li>
+          <li><a href="#">Terms of use</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© 2026 Ocean Insurance. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.seg label').forEach(function (label) {
+    label.addEventListener('click', function () {
+      document.querySelectorAll('.seg label').forEach(function (l) { l.classList.remove('on'); });
+      label.classList.add('on');
+    });
+  });
+</script>
+</body>
+</html>
